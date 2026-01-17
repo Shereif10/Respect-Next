@@ -1,42 +1,1900 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wdth,wght@0,75..100,100..900;1,75..100,100..900&display=swap");
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import "@fortawesome/fontawesome-free/css/all.min.css";
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --color-background: #fff8f0;
+  --color-primary: #00770e;
+  --color-secondary: #efba43;
 }
 
 * {
   box-sizing: border-box;
-  padding: 0;
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-a {
+body {
+  font-family: "Roboto", system-ui, sans-serif;
+  background-color: var(--color-background);
+  overflow-x: hidden;
+}
+
+.mainContainer {
+  width: min(90%, 1440px);
+  margin: 0 auto;
+}
+
+/* ------------- */
+/* الديف الكبيرة */
+.navbar-container {
+  position: relative;
+  width: 100%;
+  margin-bottom: 80px;
+}
+
+/* الصورة الصفراء */
+.navbar-shape {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 145px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* الديف المتسنترة */
+.navbar-inner {
+  width: 100%;
+  height: 100%;
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+}
+
+/* الشريط الأخضر */
+.navbar-green {
+  background-color: var(--color-primary);
+  width: 94%;
+  padding: clamp(16px, 2vw, 25px) clamp(40px, 8vw, 128px);
+
+  display: flex;
+  align-items: center;
+
+  border-bottom-left-radius: clamp(120px, 20vw, 212px);
+  position: relative;
+  z-index: 1;
+}
+
+/* اللينكات */
+.nav-links {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links li {
+  color: white;
+  font-size: clamp(18px, 2.2vw, 32px);
+  white-space: nowrap;
+}
+
+.nav-links li.active {
+  color: var(--color-secondary);
+  font-weight: 500;
+}
+
+.nav-links li a{
   color: inherit;
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+/* ------------- */
+.green {
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--color-primary);
+  border-bottom-left-radius: 96px;
+  padding: 16px 0;
+}
+
+.green-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 25s linear infinite;
+}
+
+.green-track span {
+  white-space: nowrap;
+  font-size: clamp(22px, 4vw, 48px);
+  font-weight: 700;
+  line-height: 120%;
+  color: #eaf0e8;
+  padding-right: 80px; /* مسافة بين التكرارين */
+}
+
+.green:hover .green-track {
+  animation-play-state: paused;
+}
+
+/* Animation */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* -------------- */
+
+.yellowCards {
+  display: flex;
+  width: 100%;
+  gap: 8px;
+}
+
+.yellow1 {
+  flex: 2;
+}
+.yellow2 {
+  flex: 7;
+}
+.yellow3 {
+  flex: 3;
+}
+
+.yellowCards > div {
+  background-color: #efba43;
+  padding: 24px 32px;
+  overflow: hidden; /* 👈 مهم للماركي */
+}
+
+.marquee-card {
+  position: relative;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-card 12s linear infinite;
+}
+
+.marquee-track span {
+  white-space: nowrap;
+  padding-right: 40px;
+  font-size: 32px;
+  font-weight: 500;
+  color: var(--color-primary);
+}
+
+.marquee-card:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.yellow2 span {
+  font-size: 32px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--color-primary);
+}
+
+.yellow2,
+.yellow3 {
+  border-radius: 8px 8px 8px 96px;
+}
+
+.yellow1 {
+  border-radius: 15px 8px 8px 15px;
+}
+
+/* الحركة */
+@keyframes marquee-card {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------------- */
+
+/* السكشن كله */
+.core-values-header {
+  /* max-width: 800px; */
+  margin-bottom: 20px;
+  /* text-align: center; */
+}
+
+
+.core-values-header h2 {
+  font-size: clamp(48px, 8vw, 128px);
+  font-weight: 700;
+  color: var(--color-primary);
+  /* margin-bottom: 16px; */
+}
+
+.core-values-header p {
+  font-size: clamp(18px, 2.2vw, 40px);
+  letter-spacing: 0%;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.core-values {
+  width: 100%;
+  padding: 80px 0;
+}
+
+.cards-row {
+  display: flex;
+  gap: 32px;
+  width: max-content;
+  animation: cards-marquee 20s linear infinite;
+}
+.card-icon {
+  max-width: 70%;
+  max-height: 240px;
+  object-fit: contain;
+  margin: auto 0;
+  transition: filter 0.4s ease;
+} /* الكارت */
+.card {
+  width: clamp(280px, 28vw, 392px);
+  height: clamp(440px, 42vw, 600px);
+  background-color: var(--color-background);
+  border: 4px solid var(--color-secondary);
+  border-radius: 16px 16px 16px clamp(80px, 12vw, 140px);
+  padding: clamp(24px, 4vw, 48px) clamp(20px, 3vw, 32px);
+  display: flex;
+  flex-direction: column;
+  transform: scale(0.95);
+  transition: background-color 0.4s ease, transform 0.4s ease, opacity 0.4s ease;
+}
+.card.active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  opacity: 1;
+  transform: scale(1.03);
+}
+.card .img-active {
+  display: none;
+}
+
+
+.card.active .img-default {
+  display: none;
+}
+
+.card.active .img-active {
+  display: block;
+}
+
+.card.active .card-desc {
+  opacity: 1;
+  max-height: 200px;
+} /* الصورة */
+
+.card img {
+  max-width: 75%;
+  max-height: 320px;
+  object-fit: contain;
+  margin: 0 auto;
+  display: block;
+} /* العنوان تحت شمال */
+.card h4 {
+  margin-top: auto;
+  align-self: flex-start;
+  font-size: clamp(24px, 3.2vw, 48px);
+  font-weight: 700;
+  color: var(--color-secondary);
+}
+.card-desc {
+  margin-top: 16px;
+  font-size: clamp(14px, 1.5vw, 20px);
+  font-weight: 600;
+  /* line-height: 1.4; */
+  color: #eaf0e8;
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: opacity 0.4s ease, max-height 0.4s ease;
+}
+.carousel-viewport {
+  width: 100%;
+  /* overflow: hidden; */
+}
+@keyframes cards-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.carousel-viewport:hover .cards-row {
+  animation-play-state: paused;
+}
+
+
+/* -------------------------- */
+
+/* ===== Our Work Section ===== */
+
+.our-work {
+  width: 100%;
+  padding: 80px 0;
+}
+
+/* Header */
+.our-work-header {
+  max-width: 600px;
+  margin-bottom: 56px;
+}
+
+.our-work-header h2 {
+  font-size: clamp(48px, 8vw, 128px);
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--color-primary);
+}
+
+/* Grid */
+.our-work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(24px, 4vw, 50px);
+}
+
+/* Card base */
+.work-card {
+  position: relative;
+  overflow: visible;
+
+  height: clamp(260px, 30vw, 352px);
+  padding: clamp(20px, 3vw, 32px);
+
+  background-color: var(--color-primary);
+  border-radius: 8px 8px 8px 96px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* Title */
+.work-card h3 {
+  font-size: clamp(24px, 4vw, 64px);
+  font-weight: 500;
+  color: #ffffff;
+  max-width: 60%;
+  z-index: 2;
+}
+
+/* Image base */
+.work-image {
+  position: absolute;
+  right: 0;
+  pointer-events: none;
+  transition: transform 0.3s ease;
+}
+
+.work-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ============================= */
+/* Individual Image Control */
+/* ============================= */
+
+/* 1️⃣ Website */
+.work-website .work-image {
+  top: 50%;
+  transform: translate(10%, -50%);
+  width: 50%;
+}
+
+/* 2️⃣ Printing */
+.work-printing .work-image {
+  top: -15%;
+  right: -10%;
+  width: 45%;
+}
+
+/* .work-printing:hover .work-image {
+  transform: translateY(-8px);
+} */
+
+/* 3️⃣ Marketing */
+.work-marketing .work-image {
+  /* top: 30%; */
+  bottom: 0;
+  right: -9%;
+  width: 37%;
+}
+
+/* 4️⃣ Paid */
+.work-paid .work-image {
+  bottom: 0;
+  right: -4%;
+  width: 40%;
+}
+
+/* 5️⃣ Content */
+.work-content .work-image {
+  top: 20%;
+  right: 0;
+  width: 40%;
+}
+
+/* 6️⃣ Digital */
+.work-digital .work-image {
+  top: 10%;
+  right: 0;
+  /* transform: translateY(40%); */
+  width: 35%;
+}
+
+/* ===== Responsive ===== */
+
+/* ===== Why Choose Us ===== */
+
+.why-us {
+  width: 100%;
+  /* padding: 100px 0; */
+}
+
+.why-title {
+  font-size: clamp(48px, 8vw, 128px);
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 64px;
+}
+
+/* Grid */
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px 16px;
+}
+
+/* Base item */
+.why-item {
+  padding: 24px 40px;
+  font-size: clamp(18px, 3vw, 40px);
+  font-weight: 700;
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* Colors */
+.why-item.green {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+.why-item.yellow {
+  background-color: var(--color-secondary);
+  color: var(--color-primary);
+}
+
+/* Shapes */
+.why-item.left {
+  border-radius: 8px 8px 8px 96px;
+  padding-block: 24px;
+}
+
+.why-item.right {
+  border-radius: 8px 8px 8px 96px;
+    padding-block: 24px;
+
+}
+
+/* Full width row */
+.why-item.full {
+  grid-column: 1 / -1;
+  border-radius: 8px 8px 8px 96px;
+  text-align: center;
+}
+
+/* ===== Responsive ===== */
+
+@media (max-width: 768px) {
+  .why-title {
+    font-size: 40px;
+  }
+
+  .why-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .why-item {
+    font-size: 20px;
+    white-space: normal;
+    text-align: center;
+    border-radius: 32px !important;
+  }
+}
+
+
+/* ===== Our Clients ===== */
+
+/* ===== Section ===== */
+.our-clients {
+  padding: 100px 0;
+  /* text-align: center; */
+}
+
+.clients-title {
+  font-size: clamp(48px, 8vw, 128px);
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 80px;
+}
+
+/* ===== Row ===== */
+.clients-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(40px, 8vw, 100px);
+  margin-top: 10%;
+}
+
+/* ===== Item ===== */
+.client-item {
+  position: relative;
+  cursor: pointer;
+}
+
+/* اللوجو الطبيعي */
+.client-logo {
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+/* ===== Lens ===== */
+.lens {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: clamp(260px, 30vw, 420px);
+  height: clamp(260px, 30vw, 420px);
+
+  background: url("/assets/lens.png") center / contain no-repeat;
+
+  transform: translate(-50%, -50%) scale(0.85);
+  opacity: 0;
+
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.4s ease;
+  z-index: 2;
+}
+
+/* الحاوية الداخلية */
+.lens-inner {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* 👇 التعويض البصري الحقيقي */
+  transform: translate(9%, 0);
+}
+
+
+/* اللوجو جوه العدسة */
+.lens-logo {
+  max-width: 45%;
+  max-height: 45%;
+  object-fit: contain;
+}
+
+/* ===== Hover ===== */
+.client-item:hover .lens {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+.client-item:hover .lens-logo {
+transform: scale(1.5);
+}
+
+.client-item:hover .client-logo {
+  opacity: 0;
+}
+
+/* تباعد العناصر المجاورة */
+.client-item:hover {
+  margin: 0 8%;
+}
+
+@media (max-width: 768px) {
+  .lens-inner {
+    transform: translate(8px, -12px);
+  }
+}
+
+/* --------------- */
+/* ===== Footer ===== */
+
+.footer {
+  margin-top: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  background-color: var(--color-background);
+}
+
+/* الصورة في النص */
+.footer-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.footer-image {
+  width: 50%;
+  margin-bottom: 96px;
+}
+
+/* الجزء السفلي */
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Contacts */
+.footer-contacts {
+  font-size: clamp(20px, 3vw, 48px);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* Social icons */
+.footer-socials {
+  display: flex;
+  gap: 64px;
+}
+
+.footer-socials i {
+  font-size: clamp(20px, 3vw, 48px);
+  color: var(--color-primary);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .footer {
+    padding: 80px 24px 40px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .footer-contacts {
+    font-size: 24px;
+  }
+}
+
+
+/* --------------- */
+/* --------------- */
+/* --------------- */
+/* --------------- */
+
+/* ===== Values Page ===== */
+
+/* ===== Values Page ===== */
+
+.values-page {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
+/* ===== Card ===== */
+.value-card {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+
+  width: 100%;
+  min-height: 320px;
+
+  padding: 48px 64px;
+
+  background-color: var(--color-background);
+  border: 4px solid var(--color-secondary);
+  border-radius: 16px 16px 16px 140px;
+}
+
+/* عكس الاتجاه */
+.value-card.reverse {
+  flex-direction: row-reverse;
+}
+
+/* ===== Image + Title ===== */
+.value-image {
+  width: 320px;
+  flex-shrink: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.value-image img {
+  width: 100%;
+  height: 443px;
+  object-fit: contain;
+}
+
+.value-image h3 {
+  margin-top: 24px;
+  font-size: 64px;
+  font-weight: 700;
+  color: var(--color-secondary);
+}
+
+/* ===== Text ===== */
+.value-text {
+  flex: 1;
+}
+
+.value-text p {
+  font-size: 48px;
+  /* line-height: 1.6; */
+  font-weight: 500;
+  color: var(--color-primary);
+}
+
+/* ---------------- */
+
+/* ===== About Page ===== */
+
+.about-page {
+  padding: 80px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
+/* ===== About Page Header ===== */
+
+.about-header {
+  width: 100%;
+  /* padding: 80px 0 96px; مسافة مريحة تحت النافبار */
+  /* max-width: 1400px; */
+}
+
+/* Title */
+.about-header h1 {
+  font-family: "Roboto", sans-serif;
+  font-size: 128px;
+  font-weight: 700;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: var(--color-primary);
+
+  margin-bottom: 32px;
+}
+
+/* Subtitle */
+.about-header p {
+  /* max-width: 900px; */
+
+  font-family: "Inter", sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 125%;
+  letter-spacing: 0;
+  color: var(--color-primary);
+  margin-bottom: 60px;
+}
+
+
+/* Cards Wrapper */
+/* ===== About Card Base ===== */
+.about-card {
+  width: 100%;
+  padding: 64px;
+
+  background-color: var(--color-background);
+  border: 5px solid var(--color-secondary);
+
+  border-radius: 16px 16px 16px 128px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-top: 60px;
+}
+
+/* ===== Title ===== */
+.about-card h3 {
+  font-size: 64px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* ===== Main text ===== */
+.about-card p {
+  font-size: 40px;
+  font-weight: 600;
+  /* line-height: 1.5; */
+  color: var(--color-primary);
+}
+
+/* ===== Highlight line ===== */
+.about-card .highlight {
+  margin-top: 16px;
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+
+/* ===== Vision Card ===== */
+
+/* ===== Vision ===== */
+.vision-card {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+/* Title */
+.vision-title {
+  font-size: 96px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* Row */
+.vision-content {
+  display: flex;
+  align-items: center;
+  gap: 96px;
+}
+
+/* Image */
+.vision-image {
+  width: 416px;
+  flex-shrink: 0;
+}
+
+.vision-image img {
+  width: 100%;
+  /* height: auto; */
+  object-fit: contain;
+}
+
+/* Text */
+.vision-text {
+  flex: 1;
+}
+
+.vision-text p {
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 125%;
+  color: var(--color-primary);
+}
+
+/* -------------- */
+
+/* ===== Our Culture ===== */
+
+.culture-card {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-bottom: 60px;
+}
+
+/* Title */
+.culture-title {
+  font-size: 64px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* Description */
+.culture-desc {
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-primary);
+  max-width: 1200px;
+}
+
+/* Tags container */
+.culture-tags {
+  display: flex;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+
+/* ✅ Tag – EXACT Figma values */
+.culture-tag {
+  width: 335.75px;
+  height: 146px;
+
+  padding: 16px;
+  /* gap: 10px; */
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  border: 5px solid var(--color-secondary);
+  border-radius: 
+    8px   /* top-left */
+    8px   /* top-right */
+    8px   /* bottom-right */
+    64px; /* bottom-left */
+
+  background-color: var(--color-background);
+
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 120%;
+  color: var(--color-primary);
+
+  opacity: 1;
+}
+
+/* --------------- */
+
+/* ===== Our Team Section ===== */
+
+.our-team {
+  width: 100%;
+  padding:64px;
+  border: 4px solid var(--color-secondary);
+  border-radius: 16px 16px 16px 140px;
+  background-color: var(--color-background);
+  overflow: hidden;
+  margin-bottom: 60px;
+}
+
+.our-team h2 {
+  font-size: 96px;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 24px;
+}
+
+.our-team-text {
+  /* max-width: 900px; */
+  font-size: 40px;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: 64px;
+}
+
+/* ===== Carousel Wrapper ===== */
+
+.team-carousel {
+  width: calc(100% + 128px);   /* padding يمين + شمال */
+  margin-left: -64px;
+  margin-right: -64px;
+
+  overflow: hidden;
+}
+
+
+/* ===== Moving Track ===== */
+
+.team-track {
+  display: flex;
+  gap: 32px;
+  width: max-content;
+  animation: team-marquee 22s linear infinite;
+}
+
+/* Pause on hover */
+.team-carousel:hover .team-track {
+  animation-play-state: paused;
+}
+
+/* ===== Team Card ===== */
+
+.team-card {
+  width: 260px;
+  height: 360px;
+
+  border: 4px solid var(--color-secondary);
+  border-radius: 8px 8px 8px 64px;
+  background-color: var(--color-background);
+
+  padding: 32px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Image */
+.team-card img {
+  max-width: 176px;
+  margin-bottom: 16px;
+}
+
+/* Title */
+.team-card h4 {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 8px;
+  align-self: flex-start;
+}
+
+/* Description */
+.team-card span {
+  font-size: 24px;
+  color: var(--color-secondary);
+  font-weight: 500;
+  align-self: flex-start;
+}
+
+/* ===== Animation ===== */
+
+@keyframes team-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ===== Our Story ===== */
+
+.our-story {
+  width: 100%;
+  padding:64px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+
+  border: 4px solid var(--color-secondary);
+  border-radius: 16px 16px 16px 140px;
+  background-color: var(--color-background);
+  margin-bottom: 60px;
+}
+
+/* ===== Text ===== */
+
+.our-story-text h2 {
+  font-size: 96px;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 32px;
+}
+
+.our-story-text p {
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 125%;
+  color: var(--color-primary);
+  margin-bottom: 24px;
+}
+
+/* ===== Images Row ===== */
+
+.our-story-images {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Left image (Respect text) */
+.story-respect {
+  width: 60%;
+}
+
+/* Right decorative image */
+.story-mark {
+  width: 20%;
+}
+
+
+/* ===== Services Page ===== */
+/* ===== Services Page ===== */
+
+.services-page {
+  width: 100%;
+  padding-bottom: 50px;
+}
+
+/* Title */
+.services-title {
+  font-size: clamp(48px, 8vw, 128px);
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 64px;
+}
+
+/* List */
+.services-list {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Card */
+.service-card {
+  width: 100%;
+  height: 700px;
+
+  background-color: var(--color-primary);
+  border-radius: 16px 16px 16px 256px;
+  padding: 80px 50px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Title */
+.service-card h3 {
+  font-size: 128px;
+  font-weight: 700;
+  color: #ffffff;
+  max-width: 45%;
+}
+
+/* Image */
+.service-card img {
+  /* max-height: 220px; */
+  max-width: 30%;
+  object-fit: contain;
+}
+
+/* ===== Case Studies Hero ===== */
+
+.case-hero {
+  width: 100%;
+  /* padding: 120px 0 80px; */
+  background-color: var(--color-background);
+  margin-bottom: 80px;
+}
+
+.case-hero-title {
+  font-size: 128px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-primary);
+  margin-bottom: 24px;
+}
+
+.case-hero-subtitle {
+  max-width: 900px;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--color-primary);
+}
+
+.case-content {
+  padding: 80px 0;
+}
+
+/* Tabs */
+.case-tabs {
+  display: flex;
+  /* justify-content: center; */
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 48px;
+}
+
+.case-tab {
+  padding: 16px 32px;
+  border-radius: 8px 8px 8px 64px;
+  border: 3px solid var(--color-secondary);
+  background: transparent;
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: 25px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.case-tab.active {
+  background-color: var(--color-secondary);
+}
+
+/* Grid */
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+}
+
+/* Card */
+.case-card {
+  width: 100%;
+  background: transparent;
+}
+
+/* ===== Image ===== */
+.case-card-image {
+  background-color: #2f3a40; /* نفس الخلفية الغامقة */
+  border-radius: 16px 16px 0 0;
+  overflow: hidden;
+}
+
+.case-card-image img {
+  width: 100%;
+  display: block;
+}
+
+/* ===== Footer ===== */
+.case-card-footer {
+  background-color: var(--color-secondary);
+  padding: 16px 32px 16px 48px;
+
+  display: flex;
+  justify-content: space-between;
+  /* align-items: flex-end; */
+
+  border-radius: 0 0 8px 64px; 
+}
+
+/* Left */
+.footer-left h4 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.footer-left p {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-primary);
+}
+
+/* Right */
+.footer-right {
+  text-align: right;
+}
+
+.footer-right span {
+  display: block;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.footer-right small {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-primary);
+}
+
+/* ===== Case Details ===== */
+
+.case-details {
+  margin-top: 80px;
+  border-bottom: 1px solid var(--color-secondary);
+  padding-bottom: 80px;
+}
+
+.case-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: stretch;
+}
+
+
+/* ===== LEFT ===== */
+
+.case-details-left {
+  display: flex;
+  flex-direction: column;
+  height: 100%; /* 👈 ياخد نفس طول العمود */
+}
+
+
+.project-title {
+  font-size: 64px;
+  font-weight: 700;
+  color: var(--color-primary);
+  /* margin-bottom: 8px; */
+}
+
+.project-subtitle {
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 120%;
+  color: var(--color-primary);
+  margin-bottom: 32px;
+}
+
+.project-image {
+  flex: 1; 
+  border-radius: 8px 8px 8px 64px;
+  overflow: hidden;
+}
+
+.project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+/* ===== RIGHT ===== */
+
+.case-details-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.overview-title {
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 120%;
+  color: var(--color-secondary);
+  /* margin-bottom: 24px; */
+}
+
+.overview-text {
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 120%;
+  color: var(--color-primary);
+}
+
+.case-study-details {
+  margin-top: 80px;
+  padding-bottom: 80px;
+  border-bottom: 1px solid var(--color-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+.case-title {
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--color-secondary);
+  margin-bottom: 16px;
+}
+.case-intro {
+  font-size: 32px;
+  font-weight: 500;
+  color: var(--color-primary);
+}
+.case-insights-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 96px;
+  margin-top: 32px;
+}
+
+.case-subtitle {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 16px;
+}
+.case-section ul {
+  padding-left: 24px;
+}
+
+.case-section li {
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--color-primary);
+  margin-bottom: 12px;
+  list-style: disc !important;
+}
+.case-quote {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin: 24px 0;
+}
+.case-closing {
+  margin-top: 32px;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.case-gallery {
+  margin-top: 120px;
+  /* height: 100vh; */
+}
+
+
+/* الكونتينر */
+.stacked-images {
+  position: relative;
+  width: 100%;
+  height: 1224px; /* نفس ارتفاع الصورة */
+  margin-bottom: 80px;
+}
+
+/* كل صورة */
+.stacked-card {
+  position: absolute;
+  bottom: 0;               /* نفس القاعدة */
+  width: 923px;
+  height: 1224px;
+  border-radius: 65px;
+box-shadow: 16px 10px 5px -4px rgba(0,0,0,0.3);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+  transform-origin: bottom center;
+}
+
+
+/* الصورة نفسها */
+.stacked-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ----------- */
+
+.project-navigation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  font-size: 32px;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--color-primary); /* أخضر */
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 50px;
+}
+
+.nav-btn i{
+  color: var(--color-secondary);
+}
+
+.nav-btn:hover {
+  opacity: 0.8;
+}
+
+.contact-hero {
+  /* padding: 120px 0 80px; */
+  border-bottom: 1px solid var(--color-secondary);
+  padding-bottom: 32px;
+}
+
+.contact-hero-title {
+  font-size: 128px;
+  font-weight: 700;
+  color: var(--color-primary);
+  /* margin-bottom: 24px; */
+}
+
+.contact-hero-text {
+  /* max-width: 720px; */
+  font-size: 40px;
+    font-weight: 600;
+  line-height: 125%;
+  color: var(--color-primary);
+}
+
+/* ===== Section ===== */
+.contact-form-section {
+  padding: 80px 0;
+}
+
+.contact-form-section .mainContainer {
+  width: 100%;
+}
+
+/* ===== Columns Wrapper ===== */
+.contact-columns {
+  display: flex;
+  gap: 60px;
+  align-items: stretch;
+}
+
+/* ===== Left & Right Columns ===== */
+.contact-left,
+.contact-right {
+  flex: 1;
+  display: flex;
+}
+
+.contact-left-inner,
+.contact-right-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== Left Column ===== */
+.contact-left-inner {
+  justify-content: space-between;
+}
+
+.contact-left h3 {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 32px;
+}
+
+.contact-box {
+  border: 1px solid #000;
+  border-radius: 8px 8px 8px 64px;
+  padding: 32px;
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.contact-box i {
+  font-size: 88px;
+  color: var(--color-primary);
+}
+
+.contact-box strong {
+  display: block;
+  font-size: 32px;
+  font-weight: 700;
+  color: #0f2507;
+  margin-bottom: 4px;
+}
+
+.contact-box p {
+  font-size: 24px;
+  font-weight: 400;
+  color: #0b0b0bb2;
+}
+
+/* ===== Right Column ===== */
+.contact-right h3 {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 48px;
+}
+
+.contact-right-inner form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* ===== Form Layout ===== */
+.form-row {
+  display: flex;
+  gap: 32px;
+  margin-bottom: 32px;
+}
+
+.form-row > div {
+  flex: 1;
+}
+
+.form-group {
+  margin-bottom: 32px;
+}
+
+/* ===== Inputs ===== */
+.contact-right label {
+  display: block;
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.contact-right input,
+.contact-right select,
+.contact-right textarea {
+  width: 100%;
+  padding: 32px;
+  border-radius: 16px;
+  border: 1px solid #0f2507;
+  font-size: 16px;
+  outline: none;
+  background-color: transparent;
+}
+
+.contact-right textarea {
+  resize: none;
+}
+
+.contact-right input:focus,
+.contact-right select:focus,
+.contact-right textarea:focus {
+  border-color: #0b5d1e;
+}
+
+.contact-right select {
+  appearance: none;          /* Chrome, Safari */
+  -webkit-appearance: none;
+  -moz-appearance: none;     /* Firefox */
+
+  font-size: 16px;
+  font-weight: 500;
+  color: #0F2507;
+  cursor: pointer;
+
+  padding-right: 56px;       /* مساحة للسهم */
+}
+
+.select-wrapper {
+  position: relative;
+}
+
+.select-wrapper::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 24px;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid #0F2507;
+  border-bottom: 2px solid #0F2507;
+  transform: translateY(-60%) rotate(45deg);
+  pointer-events: none;
+}
+
+.contact-right select option {
+  font-size: 16px;
+  font-weight: 400;
+  color: #0F2507;
+}
+
+/* ===== Button Section (Independent) ===== */
+.contact-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.contact-actions button {
+  background: var(--color-primary);
+  color: #fff;
+  border: none;
+  padding: 32px;
+  border-radius: 16px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.contact-actions button:hover {
+  background: var(--color-primary);
+}
+
+.contact-actions button i{
+  margin-left: 10px;
+  transform: rotate(40deg);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .contact-columns {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .contact-actions {
+    justify-content: center;
+  }
+}
+
+/* ===== Section Wrapper ===== */
+
+.contact-explore-wrapper {
+  display: flex;
+  justify-content: center;
+  /* gap: 80px; */
+  align-items: flex-start;
+}
+
+/* ===== Shared Title ===== */
+.section-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 40px;
+}
+
+/* ================================================= */
+/* =================== FIND US ===================== */
+/* ================================================= */
+
+.find-us {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Wrapper for columns */
+.apps-wrapper {
+  display: flex;
+  gap: 80px;
+}
+
+/* Each column */
+.apps-column {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* Single app item */
+.app-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* App icon */
+.app-item img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+/* App text */
+.app-content h4 {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 4px;
+}
+
+.app-content span {
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.55);
+}
+
+/* ================================================= */
+/* ================= OUR PLACE ===================== */
+/* ================================================= */
+
+.our-place {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Map wrapper */
+.map-wrapper {
+  width: 100%;
+  height: 280px;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.map-wrapper iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Location text */
+.location-text {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-primary);
+}
+
+/* ================================================= */
+/* ================= Responsive ==================== */
+/* ================================================= */
+
+@media (max-width: 900px) {
+  .contact-explore-wrapper {
+    flex-direction: column;
+    gap: 60px;
+  }
+
+  .apps-wrapper {
+    gap: 40px;
+  }
+}
+
+.social-marquee {
+  padding: 80px 0;
+  overflow: hidden;
+  gap: 64px;
+}
+
+/* الصف */
+.marquee-row {
+  width: 100%;
+  overflow: hidden;
+  margin-bottom: 64px;
+}
+
+/* التراك اللي بيتحرك */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 128px;
+}
+
+/* الصور */
+.marquee-track img {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+}
+
+/* حركة شمال */
+.marquee-left .marquee-track {
+  animation: marquee-left 30s linear infinite;
+}
+
+/* حركة يمين */
+.marquee-right .marquee-track {
+  animation: marquee-right 30s linear infinite;
+}
+
+
+/* Animations */
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
   }
 }
